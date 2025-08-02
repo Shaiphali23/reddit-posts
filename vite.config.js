@@ -1,7 +1,16 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-})
+  build: {
+    outDir: 'dist', // Vercel looks for this by default
+    emptyOutDir: true, // Clears old files before build
+  },
+  server: {
+    port: 3000, // Optional: Sets dev server port
+  },
+  preview: {
+    port: 3000, // Optional: Sets preview port
+  },
+});
